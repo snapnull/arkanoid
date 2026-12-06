@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#d6d3cb" />
+    <meta name="description" content="Тот самый арканоид из 00-ых =D." />
+    <title>Арканоид</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="js/main.js"></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="site-header">
+        <h1>Арканоид</h1>
+      </header>
+
+      <section class="game" aria-label="Арканоид">
+        <div class="scorebar" aria-live="polite">
+          <div class="score-item">
+            <span class="label">Уровень</span>
+            <strong id="level">01</strong>
+          </div>
+          <div class="score-item">
+            <span class="label">Счёт</span>
+            <strong id="score">0000</strong>
+          </div>
+          <div class="score-item time-item">
+            <span class="label">Время</span>
+            <strong id="game-time">00:00</strong>
+          </div>
+          <div class="score-item lives-item">
+            <span class="label">Жизни</span>
+            <strong id="lives" aria-label="3 жизни">♥ ♥ ♥</strong>
+          </div>
+          <div class="score-item best-item">
+            <span class="label">Рекорд</span>
+            <strong id="best-score">0000</strong>
+          </div>
+        </div>
+        <div class="canvas-wrap" id="canvas-wrap">
+          <div class="bonus-status" id="bonus-status" aria-live="polite" aria-label="Активные бонусы"></div>
+          <canvas id="game-canvas" aria-label="Игровое поле Арканоид" tabindex="0"></canvas>
+          <div class="game-overlay" id="game-overlay">
+            <div class="overlay-card">
+              <p class="overlay-kicker" id="overlay-kicker">НОВАЯ ИГРА</p>
+              <h2 id="overlay-title">Арканоид</h2>
+              <p id="overlay-copy">Разбивай кирпичи и зарабатывай очки</p>
+              <button class="button" id="start-button">Старт</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="game-controls">
+          <button class="button" id="pause-button" disabled>Пауза</button>
+          <p><kbd>←</kbd> <kbd>→</kbd> / <kbd>A</kbd> <kbd>D</kbd></p>
+          <button class="button" id="sound-button" aria-pressed="true">Звук: вкл.</button>
+          <button class="button" id="new-game-button">Новая игра</button>
+        </div>
+      </section>
+      <dialog class="confirm-dialog" id="new-game-dialog" aria-labelledby="new-game-title">
+        <h2 id="new-game-title">Начать новую игру?</h2>
+        <p>Текущий результат будет сброшен.</p>
+        <div class="confirm-actions">
+          <button class="button" id="confirm-new-game">Начать заново</button>
+          <button class="button" id="cancel-new-game">Отмена</button>
+        </div>
+      </dialog>
+      <footer class="site-footer">created by snapnull, ver. 1.0</footer>
+    </main>
+  </body>
+</html>

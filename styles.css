@@ -1,0 +1,319 @@
+:root {
+  color-scheme: light;
+  font-family: Tahoma, Verdana, Arial, sans-serif;
+  color: #202020;
+  background: #d6d3cb;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: #d6d3cb;
+}
+
+button {
+  font: inherit;
+}
+
+.page {
+  width: min(760px, calc(100% - 28px));
+  margin: 28px auto;
+}
+
+.site-header {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 12px;
+  color: #fff;
+  background: #17365d;
+  border: 1px solid #0d2749;
+}
+
+.site-header h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.game {
+  margin-top: 12px;
+  padding: 8px;
+  background: #c5c2ba;
+  border: 2px solid;
+  border-color: #fff #777 #777 #fff;
+}
+
+.scorebar {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 10px;
+  background: #efeee9;
+  border: 1px solid #777;
+}
+
+.score-item {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.label {
+  color: #555;
+  font-size: 12px;
+}
+
+.score-item strong {
+  min-width: 38px;
+  font-family: "Courier New", monospace;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.bonus-status {
+  position: absolute;
+  z-index: 1;
+  top: 5px;
+  right: 8px;
+  left: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.bonus-timer {
+  position: relative;
+  display: flex;
+  min-height: 24px;
+  align-items: center;
+  gap: 7px;
+  overflow: hidden;
+  padding: 2px 7px 4px;
+  color: #fff;
+  background: rgb(7 16 28 / 88%);
+  border: 1px solid #ffffff80;
+  font-size: 10px;
+}
+
+.bonus-timer::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: #27a5a2;
+  content: "";
+  transform: scaleX(var(--timer-progress));
+  transform-origin: left;
+}
+
+.bonus-timer-icon {
+  display: grid;
+  width: 17px;
+  height: 17px;
+  place-items: center;
+  color: #101d30;
+  background: #27c4c2;
+  font-size: 11px;
+}
+
+.bonus-timer-icon.slow {
+  background: #ffe34d;
+}
+
+.bonus-timer b {
+  font-family: "Courier New", monospace;
+}
+
+.lives-item strong {
+  min-width: 0;
+  color: #b3261e;
+  font-family: Arial, sans-serif;
+  font-size: 20px;
+  letter-spacing: 3px;
+  line-height: 1;
+}
+
+.time-item strong {
+  min-width: 48px;
+}
+
+.canvas-wrap {
+  position: relative;
+  height: min(72vh, 600px);
+  min-height: 400px;
+  margin-top: 7px;
+  overflow: hidden;
+  background: #101d30;
+  border: 2px solid;
+  border-color: #777 #fff #fff #777;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+
+.game-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(10 20 34 / 78%);
+}
+
+.game-overlay.hidden {
+  display: none;
+}
+
+.overlay-card {
+  width: min(300px, calc(100% - 32px));
+  padding: 20px 18px;
+  text-align: center;
+  color: #202020;
+  background: #e5e4df;
+  border: 2px solid;
+  border-color: #fff #777 #777 #fff;
+}
+
+.overlay-kicker {
+  margin: 0 0 8px;
+  color: #555;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.overlay-card h2 {
+  margin: 0;
+  color: #17365d;
+  font-size: 22px;
+}
+
+.overlay-card > p:not(.overlay-kicker) {
+  margin: 10px 0 16px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.button {
+  min-height: 29px;
+  padding: 4px 12px;
+  color: #202020;
+  background: #deddd7;
+  border: 2px solid;
+  border-color: #fff #777 #777 #fff;
+  border-radius: 0;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.button:hover:not(:disabled) {
+  background: #f5f4ef;
+}
+
+.button:active:not(:disabled) {
+  border-color: #777 #fff #fff #777;
+}
+
+.button:disabled {
+  color: #888;
+  cursor: default;
+}
+
+.confirm-dialog {
+  width: min(340px, calc(100% - 32px));
+  padding: 20px 18px;
+  color: #202020;
+  background: #e5e4df;
+  border: 2px solid;
+  border-color: #fff #777 #777 #fff;
+  text-align: center;
+}
+
+.confirm-dialog::backdrop {
+  background: rgb(10 20 34 / 70%);
+}
+
+.confirm-dialog h2 {
+  margin: 0;
+  color: #17365d;
+  font-size: 18px;
+}
+
+.confirm-dialog p {
+  margin: 12px 0 18px;
+  font-size: 12px;
+}
+
+.confirm-actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.game-controls {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 2px 0;
+}
+
+.game-controls p {
+  margin: 0;
+  color: #444;
+  font-size: 11px;
+}
+
+.site-footer {
+  padding: 7px 4px;
+  color: #68665f;
+  font: 10px "Courier New", monospace;
+  text-align: right;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 20px;
+  padding: 2px 4px;
+  text-align: center;
+  background: #efeee9;
+  border: 1px solid #999;
+  font: 11px "Courier New", monospace;
+}
+
+@media (max-width: 520px) {
+  .page {
+    margin: 12px auto;
+  }
+
+  .canvas-wrap {
+    height: 66vh;
+    min-height: 350px;
+  }
+
+  .game-controls {
+    flex-wrap: wrap;
+  }
+
+  .game-controls p {
+    order: 1;
+    width: 100%;
+    text-align: center;
+  }
+
+}
